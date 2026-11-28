@@ -1,0 +1,20 @@
+Downloading...
+From: https://drive.google.com/uc?id=124lFtXcaqm2Sailf0NRYgSSZFpcnPjg2
+To: /home/runner/work/audio-processor/audio-processor/input_file
+  0%|          | 0.00/74.1M [00:00<?, ?B/s]  1%|          | 524k/74.1M [00:00<00:16, 4.56MB/s]  9%|▉         | 6.82M/74.1M [00:00<00:02, 28.7MB/s] 13%|█▎        | 9.96M/74.1M [00:00<00:02, 22.3MB/s] 21%|██        | 15.2M/74.1M [00:00<00:02, 25.6MB/s] 29%|██▉       | 21.5M/74.1M [00:00<00:01, 28.4MB/s] 35%|███▍      | 25.7M/74.1M [00:00<00:01, 31.1MB/s] 40%|███▉      | 29.4M/74.1M [00:01<00:01, 32.0MB/s] 45%|████▍     | 33.0M/74.1M [00:01<00:01, 32.5MB/s] 52%|█████▏    | 38.3M/74.1M [00:01<00:01, 29.6MB/s] 62%|██████▏   | 46.1M/74.1M [00:01<00:00, 40.8MB/s] 69%|██████▊   | 50.9M/74.1M [00:01<00:00, 35.9MB/s] 74%|███████▍  | 55.1M/74.1M [00:01<00:00, 32.7MB/s] 86%|████████▌ | 63.4M/74.1M [00:01<00:00, 35.8MB/s]100%|█████████▉| 73.9M/74.1M [00:02<00:00, 43.8MB/s]100%|██████████| 74.1M/74.1M [00:02<00:00, 34.4MB/s]
+-rw------- 1 runner runner 71M Nov 28 08:35 input_file
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'input_file':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.1.100
+  Duration: 00:03:05.30, start: 0.000000, bitrate: 3198 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt470bg/bt470bg/smpte170m, progressive), 1280x720, 2875 kb/s, SAR 1:1 DAR 16:9, 30.01 fps, 30 tbr, 1000k tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      vendor_id       : [0][0][0][0]
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 44100 Hz, stereo, fltp, 316 kb/s (default)
+    Metadata:
+      handler_name    : SoundHandler
+      vendor_id       : [0][0][0][0]
