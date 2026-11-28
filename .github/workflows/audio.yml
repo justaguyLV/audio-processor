@@ -1,0 +1,65 @@
+name: Audio Process
+
+on:
+  workflow_dispatch:
+    inputs:
+      drive_url:
+        description: "Google Drive link (must be shared: anyone with the link)"
+        required: true
+      pitch_semitones:
+        description: "Pitch shift in semitones (positive = higher)"
+        default: "2"
+      silence_threshold_db:
+        description: "Silence threshold in dB"
+        default: "-35"
+      min_silence_sec:
+        description: "Cut silences longer than this (seconds)"
+        default: "0.4"
+
+permissions:
+  contents: write
+
+jobs:
+  process:
+    runs-on: ubuntu-latest
+    env:
+      DRIVE_URL: ${{ inputs.drive_url }}
+      SEMITONES: ${{ inputs.pitch_semitones }}
+      TH: ${{ inputs.silence_threshold_db }}
+      MINSIL: ${{ inputs.min_silence_sec }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Install tools
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y ffmpeg
+          pip install gdown
+
+      - name: Download from Google Drive
+        run: |
+          gdown --fuzzy "$DRIVE_URL" -O input_file
+          ls -lh input_file
+          ffprobe -hide_banner input_file
+
+      - name: Process (cut silence, pitch up, normalize)
+        run: |
+          RATIO=$(python3 -c "print(2**(float('$SEMITONES')/12))")
+          echo "pitch ratio: $RATIO"
+          ffmpeg -y -i input_file -vn \
+            -af "silenceremove=start_periods=1:start_threshold=${TH}dB:stop_periods=-1:stop_duration=${MINSIL}:stop_threshold=${TH}dB:stop_silence=0.15,rubberband=pitch=${RATIO},loudnorm=I=-16:TP=-1.5:LRA=11" \
+            -ar 44100 output.wav
+          ffmpeg -y -i output.wav -b:a 192k output.mp3
+          ls -lh output.*
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: processed-audio
+          path: |
+            output.wav
+            output.mp3
+
+      - name: Publish release
+        run: |
+          gh release create "run-${{ github.run_id }}" output.mp3 output.wav \
+            --repo "${{ github.repository }}" --title "Run ${{ github.run_id }}" --notes "Processed audio"
