@@ -38,7 +38,7 @@ jobs:
       - name: Download from Google Drive
         run: |
           set -o pipefail
-          { gdown --fuzzy "$DRIVE_URL" -O input_file; ls -lh input_file; ffprobe -hide_banner input_file; } 2>&1 | tee run.log
+          FID=$(echo "$DRIVE_URL" | grep -oE "[-A-Za-z0-9_]{25,}" | head -1); echo "file id: $FID"; { gdown "$FID" -O input_file; ls -lh input_file; ffprobe -hide_banner input_file; } 2>&1 | tee run.log
 
       - name: Process (cut silence, pitch up, normalize)
         run: |
