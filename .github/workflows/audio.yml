@@ -37,9 +37,8 @@ jobs:
 
       - name: Download from Google Drive
         run: |
-          gdown --fuzzy "$DRIVE_URL" -O input_file
-          ls -lh input_file
-          ffprobe -hide_banner input_file
+          set -o pipefail
+          { gdown --fuzzy "$DRIVE_URL" -O input_file; ls -lh input_file; ffprobe -hide_banner input_file; } 2>&1 | tee run.log
 
       - name: Process (cut silence, pitch up, normalize)
         run: |
@@ -63,3 +62,10 @@ jobs:
         run: |
           gh release create "run-${{ github.run_id }}" output.mp3 output.wav \
             --repo "${{ github.repository }}" --title "Run ${{ github.run_id }}" --notes "Processed audio"
+
+      - name: Save log to repo
+        if: always()
+        run: |
+          [ -f run.log ] || echo "no log" > run.log
+          B64=$(base64 -w0 run.log)
+          gh api -X PUT "repos/${{ github.repository }}/contents/logs/run-${{ github.run_id }}.txt" -f message="log" -f content="$B64"
